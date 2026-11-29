@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { cartData, categoryLabel, categoryUrl, hasSizeChoice, kr, productImage, shopVariants, type Product } from "../data/products";
-import { company } from "../data/company";
 import { labFor } from "../data/lab";
 import { href, langFromUrl, ui } from "../i18n";
 
@@ -28,7 +27,6 @@ const copy = {
     use: "Anvendelse",
     details: "Oplysninger",
     type: "Produkttype",
-    maker: "Fabrikant",
     ageLimit: "Aldersgrænse",
     ageLimitText: "18 år",
     coa: "Analysecertifikat",
@@ -48,7 +46,6 @@ const copy = {
     use: "Use",
     details: "Details",
     type: "Product type",
-    maker: "Manufacturer",
     ageLimit: "Age limit",
     ageLimitText: "18",
     coa: "Certificate of analysis",
@@ -63,7 +60,6 @@ const img = productImage(p);
 const lab = labFor(p.slug);
 const sizes = hasSizeChoice(p);
 const type = { flower: t.typeFlower, preroll: t.typePreroll, hash: t.typeHash, accessory: "" }[p.category];
-const maker = `${company.legalName}, ${company.address.slice(0, 2).join(", ")}, ${company.serviceEmail}`;
 /** Unit price per kg, required for prepacked goods of 50 g or more (BEK 1696/2017 §§ 3 og 8). */
 const perKg = (size: string, price: number) => (parseFloat(size) >= 50 ? `${kr(Math.round((price / parseFloat(size)) * 1000), lang)}/kg` : "–");
 ---
@@ -111,7 +107,6 @@ const perKg = (size: string, price: number) => (parseFloat(size) >= 50 ? `${kr(M
           <h2>{copy.details}</h2>
           <dl class="facts">
             <dt>{copy.type}</dt><dd>{type}</dd>
-            <dt>{copy.maker}</dt><dd>{maker}</dd>
             <dt>{copy.use}</dt><dd>{t.productUse}</dd>
             <dt>{copy.ageLimit}</dt><dd>{copy.ageLimitText}</dd>
             <dt>{copy.coa}</dt><dd>{lab ? <><a href={href(lang, "lab")}>{lab.lab}, {lab.date}</a> · <a href={lab.pdf} target="_blank" rel="noopener">PDF</a></> : copy.coaText}</dd>

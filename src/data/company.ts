@@ -3,7 +3,7 @@ export const company = {
   legalName: "Mister Mellow ApS",
   cvr: "46798163",
   vat: "DK46798163",
-  address: ["Lavændelstræde 1, kld.", "1462 København K", "Danmark"],
+  address: ["Tullinsgade 10, 3. sal", "1618 København V", "Danmark"],
   /** Customer service email, used everywhere on the site */
   serviceEmail: "M@mistermellow.dk",
   phone: "+45 71 85 83 60",
