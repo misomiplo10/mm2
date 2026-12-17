@@ -76,7 +76,6 @@ export interface CategoryInfo {
 
 export const categories: CategoryInfo[] = [
   { id: "flower", label: { da: "Blomster", en: "Flower" }, tint: "lavender", visual: { kind: "photo", src: "/img/flower-trio.jpg", alt: "" } },
-  { id: "preroll", label: { da: "Forrullede", en: "Pre-rolled" }, tint: "pink", visual: { kind: "packshot", src: "/img/tube-daydream.webp", alt: "" } },
   { id: "hash", label: { da: "Hash", en: "Hash" }, tint: "peach", visual: { kind: "photo", src: "/img/products/la-mousse.webp", alt: "" } },
 ];
 
@@ -231,40 +230,6 @@ const allProducts: Product[] = [
     variants: byGram(2, 6, 10, 20, 50, 100),
     tint: "butter",
     visual: { kind: "photo", src: "/img/flower/turbobacon.webp", alt: "TurboBacon" },
-  },
-  {
-    slug: "daydream",
-    name: "Daydream",
-    category: "preroll",
-    format: { da: "Pre-roll", en: "Pre-roll" },
-    strain: "Hybrid",
-    size: "1 g",
-    description: {
-      da: "Håndrullet med vores Daydream-blanding – blød og afslappende til et stille øjeblik.",
-      en: "Hand-rolled with our Daydream blend – smooth and relaxing for a quiet moment.",
-    },
-    wholesale: 49,
-    retail: 125,
-    featured: true,
-    tint: "pink",
-    visual: { kind: "packshot", src: "/img/tube-daydream.webp", alt: "Daydream pre-roll" },
-  },
-  {
-    slug: "sunrise",
-    name: "Sunrise",
-    category: "preroll",
-    format: { da: "Pre-roll", en: "Pre-roll" },
-    strain: "Sativa",
-    size: "1 g",
-    description: {
-      da: "Start dagen på den mellow måde. Frisk og opløftende – i dit eget tempo.",
-      en: "Start the day the mellow way. Fresh and uplifting – at your own pace.",
-    },
-    wholesale: 49,
-    retail: 125,
-    featured: true,
-    tint: "butter",
-    visual: { kind: "packshot", src: "/img/tube-sunrise.webp", alt: "Sunrise pre-roll" },
   },
   {
     slug: "rosinella",
